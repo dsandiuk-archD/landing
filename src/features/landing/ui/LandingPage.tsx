@@ -8,6 +8,7 @@ import { Footer } from "./Footer";
 import { Gallery } from "./Gallery";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { Prices } from "./Prices";
 import { Process } from "./Process";
 import { Services } from "./Services";
@@ -17,6 +18,8 @@ export function LandingPage() {
   return (
     <>
       <Header />
+      {/* On a phone, where there is no header, the language switch stays in the top corner of the screen. */}
+      <LanguageSwitch className="fixed! end-4 top-[calc(env(safe-area-inset-top,0px)+1rem)] z-40 min-[701px]:hidden" />
       <main id="top">
         <Hero />
         <Conditions />

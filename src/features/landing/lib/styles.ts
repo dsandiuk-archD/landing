@@ -12,10 +12,14 @@ export const H3 = "text-[1.3rem] leading-[1.2] font-bold text-balance";
 
 export const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-lime";
 
+// A colour change on hover that eases instead of snapping: links, menu items, small outlined buttons.
+export const HOVER_FADE = "transition-[color,background-color,border-color,opacity] duration-200 ease-(--ease-out)";
+
 const BUTTON = cn(
   "inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-transparent px-[1.4rem] py-[0.85rem]",
-  "text-base leading-none font-semibold no-underline transition-[transform,background-color,color,border-color]",
-  "duration-200 ease-(--ease-out) hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+  // Tailwind lifts with the `translate` property, so that is what the transition names.
+  "text-base leading-none font-semibold no-underline transition-[translate,background-color,color,border-color]",
+  "duration-250 ease-(--ease-out) hover:-translate-y-0.5 motion-reduce:transition-colors motion-reduce:hover:translate-y-0",
   "[&_svg]:size-[1.15em] [&_svg]:shrink-0",
   FOCUS,
 );
@@ -35,4 +39,4 @@ export const HEAD_TONE = {
 export type HeadTone = keyof typeof HEAD_TONE;
 
 // A text link on a dark band.
-export const LINK_ON_DARK = cn("text-cream underline-offset-4 hover:text-lime", FOCUS);
+export const LINK_ON_DARK = cn("text-cream underline-offset-4 hover:text-lime", HOVER_FADE, FOCUS);

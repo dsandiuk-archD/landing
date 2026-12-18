@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { ClockIcon, PinIcon } from "@/components/icons";
+import { LuClock, LuMapPin } from "react-icons/lu";
 import { CLINIC, mapsLink, telLink, wazeLink, whatsappLink } from "@/lib/contact";
 import { cn } from "@/lib/ui/cn";
 import { BAND, EYEBROW, H2, INNER, LINK_ON_DARK } from "../lib/styles";
@@ -29,7 +29,7 @@ export async function Contact() {
             href={telLink()}
             labels={{ idle: t("contact.copy"), copied: t("contact.copied"), failed: t("contact.copyFailed") }}
           />
-          <ContactRow icon={<PinIcon />}>
+          <ContactRow icon={<LuMapPin aria-hidden />}>
             <span>{t("contact.address")}</span>
             <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[0.95rem]">
               <a href={mapsLink()} target="_blank" rel="noopener" className={LINK_ON_DARK}>
@@ -40,7 +40,7 @@ export async function Contact() {
               </a>
             </div>
           </ContactRow>
-          <ContactRow icon={<ClockIcon />}>{t("contact.hours")}</ContactRow>
+          <ContactRow icon={<LuClock aria-hidden />}>{t("contact.hours")}</ContactRow>
         </div>
       </div>
     </section>

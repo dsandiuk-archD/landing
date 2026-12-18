@@ -4,9 +4,6 @@ export const LOCALES = ["he", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "he";
 
-// Each language by its own name, as a person looks for it in a list: never translated.
-export const LOCALE_NAMES: Record<Locale, string> = { he: "עברית", ru: "Русский" };
-
 // How a link preview names the language of the page (Open Graph wants language_TERRITORY).
 export const OG_LOCALE: Record<Locale, string> = { he: "he_IL", ru: "ru_RU" };
 

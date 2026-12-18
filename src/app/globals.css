@@ -29,12 +29,11 @@
 
 :root {
   color-scheme: light;
-  /* The sticky header (Header.tsx) and the phone's bottom bar (CallBar.tsx): the first screen fills what is left. */
-  --header-h: 65px;
-  --callbar-h: calc(61px + env(safe-area-inset-bottom, 0px));
+  /* The sticky header (Header.tsx): the first screen fills what is left. A phone has no header. */
+  --header-h: 0px;
 }
 
-/* From 701px the header also carries the booking button, a little taller than the mark. */
+/* From 701px there is a header: the mark, the menu, the language and the booking button. */
 @media (min-width: 701px) {
   :root {
     --header-h: 71px;
