@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Russian pages get their own spacing for uppercase labels and the lockup: `ru:uppercase`. */
+@custom-variant ru (&:where(:lang(ru)));
+
+/* The brand of Dmitri Sandyuk (brand/DIMA_FINAL.pdf): one committed look, the same for every viewer. */
+@theme {
+  --color-ink: #1b1a1a;
+  --color-moss: #3c4927;
+  --color-moss-hover: #4b5b31;
+  --color-lime: #dfff75;
+  --color-lime-hover: #ecffa8;
+  --color-sage: #91917f;
+  --color-cream: #f6ecda;
+  /* Cream pushed toward sage: the alternate bands. */
+  --color-sand: #ede1c8;
+  /* Sage dark enough to read on cream. */
+  --color-muted: #5b5b4c;
+  --color-line: rgb(27 26 26 / 0.14);
+  --color-line-dark: rgb(246 236 218 / 0.16);
+
+  /* The brand face is Birzia; Heebo stands in until its files are licensed and added. Onest carries Cyrillic. */
+  --font-he: var(--font-heebo), "Arial Hebrew", "Noto Sans Hebrew", system-ui, sans-serif;
+  --font-ru: var(--font-onest), var(--font-heebo), system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-ring: spin 40s linear infinite;
+}
+
+:root {
+  color-scheme: light;
+  /* The sticky header (Header.tsx) and the phone's bottom bar (CallBar.tsx): the first screen fills what is left. */
+  --header-h: 65px;
+  --callbar-h: calc(61px + env(safe-area-inset-bottom, 0px));
+}
+
+/* From 701px the header also carries the booking button, a little taller than the mark. */
+@media (min-width: 701px) {
+  :root {
+    --header-h: 71px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchored sections stop under the sticky header. */
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The side gutter of every band: at least 16px, and clear of a phone's side bar. The safe-area insets are physical. */
+@utility gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* A phone number reads left to right inside Hebrew text. */
+@utility phone-number {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
