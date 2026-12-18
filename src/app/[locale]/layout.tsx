@@ -3,7 +3,7 @@ import type { StaticImageData } from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { directionOf, LOCALES, OG_LOCALE, type Locale } from "@/i18n/config";
 import { heebo, onest, TEXT_FONT } from "@/lib/fonts";
-import { languageAlternates, siteUrl } from "@/lib/site";
+import { languageAlternates, SITE_NAME, siteUrl } from "@/lib/site";
 import { cn } from "@/lib/ui/cn";
 import "../globals.css";
 import pictureHe from "../../../assets/og/og-he.png";
@@ -30,8 +30,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t("description"),
     metadataBase: siteUrl() ?? undefined,
     alternates: { canonical: `/${locale}`, languages: languageAlternates() },
+    applicationName: SITE_NAME,
     openGraph: {
       type: "website",
+      siteName: SITE_NAME,
       locale: OG_LOCALE[locale],
       title: t("title"),
       description: t("description"),
