@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { cn } from "@/lib/ui/cn";
 import { useCopyText, type CopyState } from "../hooks/useCopyText";
-import { FOCUS } from "../lib/styles";
+import { FOCUS, HOVER_FADE } from "../lib/styles";
 
 type Props = { display: string; href: string; labels: Record<CopyState, string> };
 
@@ -24,7 +24,7 @@ export function PhoneCopy({ display, href, labels }: Props) {
         type="button"
         onClick={copy}
         aria-live="polite"
-        className={cn("cursor-pointer rounded-full border border-line-dark px-3.5 py-1.5 text-[0.85rem] font-medium hover:border-lime hover:text-lime", FOCUS)}
+        className={cn("cursor-pointer rounded-full border border-line-dark px-3.5 py-1.5 text-[0.85rem] font-medium hover:border-lime hover:text-lime", HOVER_FADE, FOCUS)}
       >
         {labels[state]}
       </button>

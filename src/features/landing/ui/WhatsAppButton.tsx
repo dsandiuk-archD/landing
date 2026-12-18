@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { WhatsAppIcon } from "@/components/icons";
+import { FaWhatsapp } from "react-icons/fa";
 import { cn } from "@/lib/ui/cn";
 import { BUTTON_LARGE, BUTTON_TONE, type ButtonTone } from "../lib/styles";
 
@@ -9,7 +9,7 @@ type Props = { href: string; tone?: ButtonTone; large?: boolean; className?: str
 export function WhatsAppButton({ href, tone = "lime", large, className, children }: Props) {
   return (
     <a href={href} target="_blank" rel="noopener" className={cn(BUTTON_TONE[tone], large && BUTTON_LARGE, className)}>
-      <WhatsAppIcon />
+      <FaWhatsapp aria-hidden />
       <span>{children}</span>
     </a>
   );
